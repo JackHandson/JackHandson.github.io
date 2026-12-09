@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Site-Wide Fonts & Design Policy (shared across homepage, papers, and demos)
+   --------------------------------------------------------------------------
+   Fonts (single source of truth — loaded lazily by unicode-range & usage):
+     --font-sans  Lato (400/700 normal & italic, v25 woff2)
+     --font-mono  Source Code Pro (400–700 variable, v32 woff2)
+
+   Colors:
+     --bg            #ffffff  Page, button, and popover background.
+     --bg-code       #f7f7f5  Code listing, inline code & control surface.
+     --border        #e4e4e0  Hairline dividers & borders (~black!15).
+     --text          #000000  All primary content & paper metadata (prose,
+                              headings, authors, affiliations, venues, emails,
+                              captions, tables, references, code body/keywords).
+     --text-muted    #555555  Chrome ONLY: nav/link separators (/), footers,
+                              sidebar TOC, eq numbers, hover # anchors, Copy
+                              buttons, and code comments. Never use for main
+                              content or paper metadata.
+     --accent        #1772d0  Clickable links & active navigation ONLY. Never
+                              use for non-clickable elements or code keywords.
+     --accent-hover  #f09228  Hover/focus state for links & interactive chrome.
+     --highlight-bg  #ffffd0  Highlighted paper rows & :target jump highlights.
+     (Homepage-only accents: award badges #d40000 / #c64848, Miscellanea boxes.)
+
+   Typography:
+     Homepage (index.html): 32px title, 22px h2, 14px body (normal ~1.2 leading),
+                            13px footer.
+     Papers (paper.css):    32px title, 22px h2, 18px h3/abstract, 15px regular
+                            text (prose, authors, emails, affiliations, venue,
+                            top nav, TOC, eq numbers; 14px on mobile <= 640px),
+                            13px ONLY for LaTeX-\small equivalents (fig/table
+                            captions, tables, bibliography, code, algorithms,
+                            footnotes) and small UI chrome (footer, popups,
+                            Copy buttons). KaTeX math scaled to 1.14em.
+   ========================================================================== */
+
+/* Lato — latin-ext italic 400 */
+
+/* Lato — latin italic 400 */
+
+/* Lato — latin-ext italic 700 */
+
+/* Lato — latin italic 700 */
+
+/* Lato — latin-ext normal 400 */
+
+/* Lato — latin normal 400 */
+
+/* Lato — latin-ext normal 700 */
+
+/* Lato — latin normal 700 */
+
+
+/* Source Code Pro — greek 400–700 (variable) */
+
+/* Source Code Pro — latin-ext 400–700 (variable) */
+
+/* Source Code Pro — latin 400–700 (variable) */
+
+
+:root {
+  --bg: #ffffff;
+  --bg-code: #f7f7f5;
+  --border: #e4e4e0;
+  --text: #000000;
+  --text-muted: #555555;
+  --accent: #1772d0;
+  --accent-hover: #f09228;
+  --highlight-bg: #ffffd0;
+  --font-sans: 'Lato', Helvetica, Arial, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:focus,
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.page {
+  width: 100%;
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 8px;
+}
+
+.bio {
+  display: flex;
+  align-items: center;
+}
+
+.bio-text {
+  width: 63%;
+  padding: 2.5%;
+}
+
+.bio-photo {
+  width: 37%;
+  padding: 2.5%;
+}
+
+.bio-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.name {
+  padding-top: 20px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 32px;
+  text-align: center;
+}
+
+.bio-links {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.section-header {
+  padding: 16px;
+}
+
+.highlight {
+  background-color: var(--highlight-bg);
+}
+
+.papers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.paper,
+.misc-row {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  align-items: center;
+}
+
+.paper.highlighted {
+  background-color: var(--highlight-bg);
+}
+
+.paper-media,
+.misc-badge {
+  padding: 16px;
+}
+
+.misc-badge {
+  text-align: center;
+}
+
+.paper-info,
+.misc-links {
+  padding: 8px;
+}
+
+.papertitle {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.paper-links {
+  color: var(--text-muted);
+}
+
+.paper-authors {
+  text-wrap: balance;
+}
+
+.paper-authors a,
+.paper-authors strong,
+.paper-authors .author {
+  white-space: nowrap;
+}
+
+.award {
+  color: #d40000;
+}
+
+.award-highlight {
+  color: #c64848;
+}
+
+.paper-desc {
+  margin: 14px 0 0;
+}
+
+.one {
+  width: 160px;
+  height: 160px;
+  position: relative;
+}
+
+.one-short,
+.one-short .two {
+  height: 120px;
+}
+
+.two {
+  width: 160px;
+  height: 160px;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.one img,
+.paper-media > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.one video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (hover: hover) {
+  .paper:hover > .paper-media > .one > .two {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.paper.hover-active > .paper-media > .one > .two {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.colored-box {
+  color: var(--text);
+  padding: 20px;
+  display: inline-block;
+  border-radius: 10px;
+}
+
+.site-footer {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 18px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0;
+  }
+
+  .bio {
+    flex-direction: column-reverse;
+  }
+
+  .bio-text {
+    width: 100%;
+    padding: 8px 16px;
+  }
+
+  .bio-photo {
+    width: 100%;
+    padding: 20px 16px 0;
+    text-align: center;
+  }
+
+  .bio-photo img {
+    width: 148px;
+    margin: 0 auto;
+  }
+
+  .name {
+    padding-top: 8px;
+    font-size: 28px;
+  }
+
+  .paper,
+  .misc-row {
+    grid-template-columns: 124px minmax(0, 1fr);
+  }
+
+  .paper-media,
+  .misc-badge {
+    padding: 12px 8px 12px 12px;
+  }
+
+  .paper-info,
+  .misc-links {
+    padding: 10px 12px 10px 6px;
+  }
+
+  .one,
+  .two {
+    width: 104px;
+    height: 104px;
+  }
+
+  .one-short,
+  .one-short .two {
+    height: 78px;
+  }
+
+  .colored-box {
+    padding: 12px 8px;
+    width: 104px;
+  }
+
+  .colored-box h2 {
+    font-size: 15px;
+  }
+
+  .site-footer {
+    padding: 0 16px;
+  }
+}
+
+
+/* Local adaptation of Jon Barron's homepage. Chinese typography and video previews. */
+:root{--font-sans:Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+body{font-size:16px;line-height:1.7}html{scroll-behavior:smooth;scroll-padding-top:24px}
+[hidden]{display:none!important}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1772d0;outline-offset:4px}
+img,video{max-width:100%}.page{max-width:900px;padding:24px 24px 36px}.bio-text{width:100%;padding:12px 16px 16px}
+.name{font-size:32px}.name span{white-space:nowrap;margin-left:12px;font-size:27px}.bio p{margin:15px 0}.bio-links{font-size:15px}
+.bio-links a{display:inline-block}.bio-links span{margin:0 9px;color:#777}.availability{font-weight:600}
+.section-header{padding:22px 16px 6px}.section-header h2{font-size:23px}.section-header p{margin:8px 0;font-size:15px}
+.paper{grid-template-columns:220px minmax(0,1fr);align-items:start}.paper-media{padding:18px 16px}.paper-info{padding:14px 12px 14px 8px}
+.paper-media img,.paper-media video{display:block;width:100%;height:auto;object-fit:contain}.paper-media video{background:#eee;aspect-ratio:16/9}
+.paper-media .wide-video{aspect-ratio:8/3}.paper-media figcaption{font-size:13px;color:#555;margin-top:6px}
+figure{margin:0}.papertitle{font-size:16px;margin:0;font-weight:700;line-height:1.55}.paper-authors,.paper-venue,.paper-links{font-size:14px;line-height:1.8}.paper-authors{margin-top:4px}
+.paper-desc{font-size:15px;line-height:1.8;margin:8px 0 0}.paper.highlighted{background:#ffffe4}.paper-links a{display:inline-block}
+.text-entry{grid-template-columns:1fr;padding-left:220px}.text-entry .paper-info{padding-top:12px}.papers{gap:4px}
+.facts{padding:8px 16px}.facts ul{padding-left:20px;margin:10px 0}.facts li{margin:8px 0}.facts p{margin:8px 0}
+.facts time{font-size:14px;color:#555;margin-right:12px}.site-footer{padding:20px 16px 0;font-size:13px;border-top:1px solid #eee;margin-top:32px}
+.skip-link{position:absolute;top:-100px;background:white;padding:10px;z-index:50}.skip-link:focus{top:0}
+@media(max-width:640px){.page{padding:12px 8px 25px}.bio-text{padding:8px 12px}.name{font-size:28px}.name span{font-size:23px}.paper{grid-template-columns:150px minmax(0,1fr)}.paper-media{padding:15px 10px}.paper-info{padding:12px 10px 12px 4px}.text-entry{display:block;padding-left:150px}.paper-desc{font-size:15px}.bio-links span{margin:0 5px}}
+@media(max-width:440px){.paper{display:block;padding:10px 12px}.paper-media{max-width:280px;padding:8px 0 4px}.paper-info{padding:8px 0}.text-entry{padding:10px 12px}.name span{display:block;margin:2px 0 0}.bio-links{line-height:2}.section-header{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Poster remains visible until muted playback actually starts. */
+.hover-preview{position:relative}
+.paper-media .preview-poster{display:none}
+.preview-ready video{opacity:0;pointer-events:none}
+.paper-media .preview-ready .preview-poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#eee}
+.preview-ready.is-playing video{opacity:1}
+.paper-media .preview-ready.is-playing .preview-poster{visibility:hidden}
+.preview-toggle{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;color:#fff}
+.preview-hint{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);padding:2px 5px;font:11px/1.5 Arial,"Microsoft YaHei",sans-serif;opacity:0}
+.preview-toggle:focus-visible .preview-hint{opacity:1}
+@media(hover:none){.preview-hint{opacity:1;font-size:0}.preview-hint::after{content:"点击播放 / 暂停";font-size:11px}}
+
+.paper-media .promo-video{aspect-ratio:28/9}
+
+.paper-media .square-video{aspect-ratio:1/1}
+
+/* Portrait supplied by the owner; preserve the full photo. */
+.bio-with-photo{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px;align-items:center}
+.bio-with-photo .bio-text{width:100%;min-width:0}
+.bio-with-photo .bio-photo{width:100%;padding:12px 10px}
+.bio-with-photo .bio-photo img{width:100%;height:auto;object-fit:contain;border-radius:4px}
+@media(max-width:640px){.bio-with-photo{grid-template-columns:1fr;gap:0}.bio-with-photo .bio-photo{grid-row:1;width:160px;padding:12px 0 0;justify-self:center}.bio-with-photo .bio-photo img{width:160px}.bio-with-photo .name{padding-top:8px}}

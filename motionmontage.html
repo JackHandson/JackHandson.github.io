@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MotionMontage：可控的人体动作与电影化相机联合生成。徐睿彰的研究介绍、个人贡献、方法和项目演示。">
+  <meta name="theme-color" content="#f8fafb">
+  <title>MotionMontage · 徐睿彰 Ruizhang Xu</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+<link rel="stylesheet" href="academic-detail.css"></head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <header class="site-header"><nav class="nav wrap" aria-label="主导航"><a class="brand" href="index.html">徐睿彰 / Ruizhang Xu</a><div class="nav-links"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="assets/resume-ruizhang-xu.pdf">CV</a><a href="index.html#contact">Contact</a></div></nav></header>
+  <main id="main">
+    <section class="paper-hero wrap">
+      <a class="back-link" href="./#research">返回研究与项目</a>
+      <p class="eyebrow">CHARACTER ANIMATION · CAMERA GENERATION</p>
+      <h1>Motion<span>Montage</span></h1>
+      <p class="paper-title">Towards Controllable Cinematic<br>Human–Camera Motion Generation</p>
+      <p class="paper-byline">徐睿彰 · 第一作者　/　清华大学 · 李秀教授指导　/　已投稿 CVPR 2027</p>
+      <div class="paper-actions"><a class="button primary" href="#demonstrations">观看生成演示</a><a class="button secondary" href="https://yuchy-zhao.github.io/MotionMontage/" target="_blank" rel="noopener">完整项目页</a><a class="button secondary" href="#results">实验结果</a></div>
+      <figure class="teaser-figure"><a href="assets/teaser-b13dd4510f.png" target="_blank" rel="noopener" aria-label="查看完整 MotionMontage 概览图"><img src="assets/teaser-b13dd4510f.png" width="2400" height="1147" alt="连续跑步、两次侧手翻与鞠躬动作，以及对应的三段相机轨迹和切镜。"></a><figcaption>连续的人体动作，配合跟踪、特写与多镜头切换。图片来自 MotionMontage 项目页。</figcaption></figure>
+    </section>
+    <div class="paper-content wrap">
+      <nav class="paper-toc" aria-label="研究内容导航"><a href="#overview">研究问题</a><a href="#contribution">我的贡献</a><a href="#method">方法与数据</a><a href="#demonstrations">生成演示</a><a href="#results">实验结果</a></nav>
+      <div>
+        <section class="paper-section" id="overview"><p class="eyebrow">THE QUESTION</p><h2>人体动作与相机联合生成</h2><p>电影化的三维表演需要人体动作与相机运动相互配合，同时支持局部特写和动作进行中的切镜。这个项目研究如何根据文本描述，在统一生成过程中协调角色运动与多镜头相机轨迹。</p><p>MotionMontage 提供配对的人体—相机序列；MontageDiT 在共享时间网格上生成动作与相机运动，兼顾镜头内部的连续变化、局部构图和镜头之间的硬切换。</p></section>
+        <section class="paper-section" id="contribution"><p class="eyebrow">MY CONTRIBUTION</p><h2>从数据到生成模型</h2><ul class="contribution-list"><li><strong>数据管线：</strong>搭建合成与视频动捕双来源管线，构建约 26.9 万组人体与相机配对序列、约 540 小时数据。</li><li><strong>模型设计：</strong>设计基于 Flow Matching 的双 DiT 模型 MontageDiT，结合逐镜头注意力掩码、构图监督与时序低通模块。</li><li><strong>生成与控制：</strong>实现人体动作与多镜头相机联合生成，支持局部特写和切镜。</li><li><strong>研究写作：</strong>作为第一作者完成论文，目前已投稿 CVPR 2027。</li></ul></section>
+        <section class="paper-section" id="method"><p class="eyebrow">DATA & METHOD</p><h2>MotionMontage + MontageDiT</h2><h3>覆盖动作、运镜与镜头意图的数据</h3><p>将程序化合成与影片三维重建结合，为人体与相机序列配对动作描述和镜头描述，覆盖连续运镜、局部特写与多镜头转换。</p><figure class="method-figure"><a href="assets/dataset-pipeline-d346b72c39.png" target="_blank" rel="noopener" aria-label="查看完整数据构建流程图"><img src="assets/dataset-pipeline-d346b72c39.png" width="2600" height="916" loading="lazy" alt="数据管线：影片人体重建与合成相机规划，经过自动过滤和人工检查后生成带描述的人体相机序列。"></a><figcaption>双来源数据构建流程 · 图片来自项目页</figcaption></figure><h3>在共享时间网格上协调动作与相机</h3><p>在每一步去噪中，以 Motion DiT 的特征条件化 Camera DiT。逐镜头注意力掩码用于处理镜头边界，图像空间构图监督用于约束目标位置，时序低通模块用于改善相机运动的平滑性。</p><figure class="method-figure"><a href="assets/method.png" target="_blank" rel="noopener" aria-label="查看完整 MontageDiT 模型架构图"><img src="assets/method.png" width="1600" loading="lazy" alt="MontageDiT 模型架构，包含 Motion DiT、Camera DiT、逐镜头注意力与时序低通模块。"></a><figcaption>MontageDiT 模型架构 · 图片来自项目页</figcaption></figure></section>
+        <section class="paper-section" id="demonstrations"><p class="eyebrow">SEE IT IN MOTION</p><h2>多镜头生成演示</h2><p>每段演示左侧展示全局场景中的角色与相机，右侧展示对应相机拍摄到的画面。点击视频播放按钮观看。</p><figure class="paper-demo"><h3>舞蹈：三个镜头，一段连续动作</h3><video controls muted loop playsinline preload="none" poster="assets/generation-n04.jpg" aria-label="三镜头舞蹈动作及相机生成"><source src="assets/generation-n04.mp4" type="video/mp4"></video><p class="video-error" hidden>视频无法加载，请前往<a href="https://yuchy-zhao.github.io/MotionMontage/#multishot" target="_blank" rel="noopener">完整项目页</a>观看。</p><figcaption>上半身中景、全身镜头与头颈特写之间切换，保持连续的舞蹈动作。</figcaption></figure><figure class="paper-demo"><h3>跳跃转身：从全身到特写</h3><video controls muted loop playsinline preload="none" poster="assets/generation-m03.jpg" aria-label="双镜头跳跃转身动作及相机生成"><source src="assets/generation-m03.mp4" type="video/mp4"></video><p class="video-error" hidden>视频无法加载，请前往<a href="https://yuchy-zhao.github.io/MotionMontage/#multishot" target="_blank" rel="noopener">完整项目页</a>观看。</p><figcaption>输入动作包括摆臂、下蹲、跳跃和向左转身；相机从全身镜头切换到头颈特写。</figcaption></figure><a class="text-link" href="https://yuchy-zhao.github.io/MotionMontage/#results" target="_blank" rel="noopener">查看基线对比与更多生成示例</a></section>
+        <section class="paper-section" id="results"><p class="eyebrow">EVALUATION</p><h2>构图与相机轨迹的改善</h2><p>以下选取 MotionMontage <strong>单镜头测试集、人体与相机联合生成</strong>设置下的结果。相机生成采用真实人体动作作为条件的实验，属于另一种设置，不与下表混合。</p><div class="table-scroll" tabindex="0" role="region" aria-label="单镜头联合生成结果，可横向滚动"><table class="results-table"><caption>单镜头测试集 · 联合生成 · 指标均越低越好</caption><thead><tr><th scope="col">方法</th><th scope="col">Motion FID</th><th scope="col">Camera FD<sub>CLaTr</sub></th><th scope="col">出画率（%）</th></tr></thead><tbody><tr><th scope="row">PulpMotion</th><td>2.724</td><td>53.09</td><td>4.768</td></tr><tr class="ours"><th scope="row">MontageDiT</th><td>0.228</td><td>16.07</td><td>0.045</td></tr></tbody></table></div><p class="table-note">数据来源：MotionMontage 项目页 Main comparison 表。FD<sub>CLaTr</sub> 衡量相机轨迹在特征空间中的分布差异；16.07 相较 53.09 降低约 69.7%。Out 为目标出画率，表中单位为百分比。</p><div class="scope-note"><strong>结果的适用范围</strong><p>上述数字来自项目测试集，不代表实际游戏引擎中的运行性能或实时性。多镜头、完整测试集和基于真实动作的相机生成结果，详见完整项目页。</p></div><a class="text-link" href="https://yuchy-zhao.github.io/MotionMontage/#results" target="_blank" rel="noopener">阅读完整实验表与对比演示</a></section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer"><p>© 2026 徐睿彰 · Ruizhang Xu</p><a href="./#research">返回个人主页</a><a href="mailto:xrz20040325@163.com">联系我</a></footer>
+</body>
+</html>

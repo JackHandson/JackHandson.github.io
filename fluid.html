@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="徐睿彰的 Unity GPU 粒子流体模拟与渲染：32,768 粒子、FLIP/PIC 混合求解、HLSL Compute Shader 与 GPU 间接实例化绘制，附真实工程演示。">
+  <meta name="theme-color" content="#f8fafb">
+  <title>GPU 粒子流体模拟 · 徐睿彰 Ruizhang Xu</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+<link rel="stylesheet" href="academic-detail.css"></head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <header class="site-header"><nav class="nav wrap" aria-label="主导航"><a class="brand" href="index.html">徐睿彰 / Ruizhang Xu</a><div class="nav-links"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="assets/resume-ruizhang-xu.pdf">CV</a><a href="index.html#contact">Contact</a></div></nav></header>
+  <main id="main">
+    <section class="paper-hero wrap fluid-hero">
+      <a class="back-link" href="./#fluid-project">返回研究与项目</a>
+      <p class="eyebrow">COMPUTER GRAPHICS · PHYSICAL SIMULATION</p>
+      <h1>GPU <span>Fluid</span></h1>
+      <p class="paper-title">基于 Unity 的 GPU 粒子流体模拟与渲染</p>
+      <p class="paper-byline">徐睿彰 · 独立完成模拟与渲染实现<br>2025.04 — 2025.05 · 计算机图形学课程项目</p>
+      <p class="fluid-intro">从粒子运动到水体着色，把流体求解与可视化连接在同一条 GPU 计算流程中。</p>
+      <div class="fluid-facts"><div><strong>32,768</strong><span>演示粒子数</span></div><div><strong>FLIP / PIC</strong><span>粒子与网格混合求解</span></div><div><strong>Unity + HLSL</strong><span>计算与实例化渲染</span></div></div>
+    </section>
+
+    <section class="wrap fluid-player-section" aria-labelledby="demo-title">
+      <div class="section-heading"><div><p class="eyebrow">PROJECT IN MOTION</p><h2 id="demo-title">流体模拟演示</h2></div><p>Unity 工程录制 · 1080p · 12 秒</p></div>
+      <figure class="fluid-player">
+        <video id="fluid-video" controls muted playsinline preload="metadata" poster="assets/fluid-poster.png" width="1920" height="1080" aria-label="Unity GPU 流体模拟演示：粒子块下落、碰撞和铺展"><source src="assets/fluid-demo.mp4" type="video/mp4">浏览器不支持视频播放，请下载下方 MP4。</video>
+        <figcaption>粒子块在重力作用下下落，撞击容器底部并向四周铺展；边界碰撞与压力求解共同影响运动。</figcaption>
+      </figure>
+      <div class="fluid-video-actions"><div class="fluid-speeds" role="group" aria-label="视频播放速度" hidden><span>播放速度</span><button type="button" data-fluid-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-fluid-speed="1" aria-pressed="true">1×</button><button type="button" data-fluid-speed="2" aria-pressed="false">2×</button></div><a class="text-link" href="assets/fluid-demo.mp4" download="徐睿彰_Unity粒子流体演示.mp4">下载演示视频</a></div>
+    </section>
+
+    <div class="paper-content wrap">
+      <aside class="paper-toc" aria-label="页面目录"><a href="#pipeline">求解流程</a><a href="#implementation">关键实现</a><a href="#frames">运动过程</a></aside>
+      <div>
+        <section class="paper-section" id="pipeline"><p class="eyebrow">SIMULATION PIPELINE</p><h2>FLIP/PIC 求解流程</h2><p>使用 FLIP/PIC 混合方式在粒子和网格之间传递速度。网格阶段施加重力、求解压力，再把速度变化传回粒子，完成位置更新与边界处理。</p><ol class="fluid-pipeline"><li><strong>粒子到网格</strong><span>插值权重 · 原子累加</span></li><li><strong>网格求解</strong><span>重力 · Jacobi 压力迭代</span></li><li><strong>网格到粒子</strong><span>FLIP/PIC 混合 · 位置更新</span></li><li><strong>GPU 绘制</strong><span>实例矩阵 · 水体着色</span></li></ol></section>
+        <section class="paper-section" id="implementation"><p class="eyebrow">IMPLEMENTATION</p><h2>实现细节</h2><div class="fluid-tech-list"><article><h3>并行求解与数据传递</h3><p>用 HLSL Compute Shader 分阶段执行粒子与网格计算，通过定点整数原子操作累加质量和动量，使用 Jacobi 迭代求解压力。</p></article><article><h3>空间网格与邻域搜索</h3><p>将粒子组织为各网格单元中的链表，按接触半径检索邻近单元，完成粒子接触处理及容器边界碰撞。</p></article><article><h3>模拟与渲染衔接</h3><p>在 GPU 上更新粒子实例矩阵，通过间接实例化绘制显示粒子；结合 Fresnel、漫反射和高光构建水体材质。</p></article></div></section>
+        <section class="paper-section" id="frames"><p class="eyebrow">MOTION BREAKDOWN</p><h2>从初始状态到碰撞铺展</h2><div class="fluid-frame-grid"><figure><img src="assets/fluid-initial.png" width="1920" height="1080" loading="lazy" alt="规则排列的初始粒子块"><figcaption>初始粒子块</figcaption></figure><figure><img src="assets/fluid-impact.png" width="1920" height="1080" loading="lazy" alt="粒子下落后撞击底部并向外扩散"><figcaption>下落与碰撞</figcaption></figure><figure><img src="assets/fluid-poster.png" width="1920" height="1080" loading="lazy" alt="粒子沿容器底部铺展并与边界交互"><figcaption>铺展与边界交互</figcaption></figure></div></section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer"><p>© 2026 徐睿彰 · Ruizhang Xu</p><a href="./#fluid-project">返回个人主页</a><a href="mailto:xrz20040325@163.com">联系我</a></footer>
+</body>
+</html>
